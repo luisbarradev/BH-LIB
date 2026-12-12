@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head><title>CONFIRMA TIMBRAJE</title></head>
+<body>
+<script>
+var xml_values = new Array();
+xml_values['apellido_materno']    = "PRUEBA";
+xml_values['apellido_paterno']    = "DEMO";
+xml_values['email_contribuyente'] = "DEMO@EXAMPLE.COM";
+xml_values['nombres']             = "USUARIO";
+xml_values['nombres_apellidos']   = xml_values['nombres'] +' '+ xml_values['apellido_paterno'] +' '+ xml_values['apellido_materno'];
+xml_values['rut_arrastre']        = "12345678";
+xml_values['dv_arrastre']         = "4";
+xml_values['sin_destinatario']    = "NO";
+xml_values['id_domicilio']        = "000111222";
+xml_values['dia_boleta']          = "12";
+xml_values['mes_boleta']          = "12";
+xml_values['anio_boleta']         = "2026";
+xml_values['muestra_glosa']       = "no";
+xml_values['glosa_actividad']     = uppercase("CONSULTORIA TI");
+xml_values['rut_destinatario']    = "76539813";
+xml_values['dv_destinatario']     = uppercase("4");
+xml_values['nombres_destinatario'] = uppercase("EMPRESA SPA");
+xml_values['apellido_materno_destinatario'] = uppercase("");
+xml_values['apellido_paterno_destinatario'] = uppercase("");
+xml_values['nombres_apellidos_destinatario'] = xml_values['nombres_destinatario'] +' '+ xml_values['apellido_paterno_destinatario'] +' '+ xml_values['apellido_materno_destinatario'];
+xml_values['rut_completo_destinatario'] = xml_values['rut_destinatario'] +'-'+xml_values['dv_destinatario'];
+xml_values['domicilio_destinatario'] = uppercase("SANTIAGO");
+xml_values['comuna_destinatario']    = uppercase("SANTIAGO");
+xml_values['tipo_retencion']      = "RETCONTRIBUYENTE";
+xml_values['desc_comuna']         = obtieneComuna(13101);
+xml_values['dia']                 = "12";
+xml_values['mes']                 = "12";
+xml_values['desc_mes']            = nombreMes("12");
+xml_values['ano']                 = "2026";
+xml_values['es_sociedad_profesionales'] = "NO";
+xml_values['dia_actual']          = "12";
+xml_values['mes_actual']          = "12";
+xml_values['anio_actual']         = "2026";
+xml_values['Monto_Boleta']        = formatMiles("1000",".");
+xml_values['Monto_Retencion']     = formatMiles("153",".");
+xml_values['Monto_Liquido']       = formatMiles("847",".");
+xml_values['PorcentajeRetencion'] = "15.25";
+
+var arr_detalle_boleta = new Array();
+CantidadFilas=1;
+arr_detalle_boleta['desc_prestacion_1']  = uppercase("SERVICIOS DE PRUEBA");
+arr_detalle_boleta['valor_prestacion_1'] = "1000";
+arr_detalle_boleta['valor_prestacion_miles_1'] = formatMiles("1000",".");
+</script>
+</body>
+</html>

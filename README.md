@@ -14,6 +14,8 @@ The project is designed following the principles of **Hexagonal Architecture** t
 - **Annual Reports**: Fetches annual summaries of issued fee invoices.
 - **Monthly Reports**: Retrieves detailed monthly reports of issued invoices.
 - **PDF Download**: Downloads individual invoice PDFs using their barcode.
+- **Issue Invoices (2-step)**: Previews and issues electronic fee invoices (*boletas de honorarios*).
+- **Void Invoices (2-step)**: Previews and voids previously issued invoices.
 
 ## Installation
 
@@ -119,6 +121,49 @@ Downloading PDF for invoice N°{first_invoice.number}...")
     # You can also get the content in other formats
     pdf_bytes = pdf.get_bytes()
     pdf_base64 = pdf.get_base64()
+```
+
+### 5. Issue a New Invoice (2-step: preview → confirm)
+
+```python
+from domain.models import InvoiceDraft, Recipient, ServiceLine, WithholdingType
+
+draft = InvoiceDraft(
+    recipient=Recipient(
+        rut="76.539.813-4",
+        name="EMPRESA SPA",
+        address="AV. PROVIDENCIA 1234",
+        region_code="13",
+        commune_code="13101",
+        commune_name="SANTIAGO",
+    ),
+    services=[
+        ServiceLine(description="Asesoría informática", amount=100000),
+    ],
+    withholding_type=WithholdingType.RECIPIENT,  # or WithholdingType.ISSUER
+)
+
+# Step 1: Preview (does not emit yet — returns SII-calculated amounts)
+preview = bh.preview_invoice(draft)
+print(f"Gross: ${preview.gross_amount:,} | Withholding ({preview.withholding_rate}%): ${preview.withholding_amount:,} | Net: ${preview.net_amount:,}")
+
+# Step 2: Confirm and issue (irreversible — only call after verifying preview)
+issued = bh.issue_invoice(preview)
+print(f"✅ Issued invoice N°{issued.number} (barcode: {issued.barcode})")
+```
+
+### 6. Void an Issued Invoice (2-step: preview → confirm)
+
+```python
+from domain.models import VoidReason
+
+# Step 1: Preview void (does not void yet)
+void_preview = bh.preview_void_invoice(invoice_number=19, reason=VoidReason.SERVICE_NOT_PROVIDED)
+print(f"About to void N°{void_preview.number} ({void_preview.recipient_name}, ${void_preview.gross_amount:,})")
+
+# Step 2: Confirm void (irreversible)
+receipt = bh.void_invoice(void_preview)
+print(f"✅ Voided! Transaction N°{receipt.transaction_number}: {receipt.message}")
 ```
 
 ## Running the Demo
